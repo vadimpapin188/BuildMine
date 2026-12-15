@@ -1,0 +1,29 @@
+name: Build Animation+ MCpack
+
+on:
+  push:
+    branches:
+      - animationplus-bedrock-26-70
+    paths:
+      - "resource_packs/AnimationPlus/**"
+      - ".github/workflows/build-animationplus.yml"
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Package resource pack
+        run: |
+          cd resource_packs/AnimationPlus
+          zip -r ../../AnimationPlus_Bedrock_26.70.mcpack .
+
+      - name: Upload MCpack
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnimationPlus_Bedrock_26.70
+          path: AnimationPlus_Bedrock_26.70.mcpack
+          if-no-files-found: error
