@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Animation+ | Vanilla Motion",
+    "description": "Enhanced player movement animations. Original Minecraft textures are preserved.",
+    "uuid": "b314f1e2-2e36-4c70-9bb3-8f4bb36f23d0",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a8c7dca9-7bb9-47d1-9e39-2e8a0d5c16f8",
+      "version": [1, 0, 0]
+    }
+  ]
+}
