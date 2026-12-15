@@ -1,0 +1,73 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animationplus.player": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": ["idle"],
+          "transitions": [
+            { "hurt": "query.hurt_time > 0.0" },
+            { "swim": "query.is_swimming" },
+            { "air": "!query.is_on_ground" },
+            { "crouch": "query.is_sneaking" },
+            { "run": "query.modified_move_speed > 0.12" },
+            { "walk": "query.modified_move_speed > 0.01" }
+          ]
+        },
+        "walk": {
+          "animations": ["walk"],
+          "transitions": [
+            { "hurt": "query.hurt_time > 0.0" },
+            { "swim": "query.is_swimming" },
+            { "air": "!query.is_on_ground" },
+            { "crouch": "query.is_sneaking" },
+            { "run": "query.modified_move_speed > 0.12" },
+            { "idle": "query.modified_move_speed <= 0.01" }
+          ]
+        },
+        "run": {
+          "animations": ["run"],
+          "transitions": [
+            { "hurt": "query.hurt_time > 0.0" },
+            { "swim": "query.is_swimming" },
+            { "air": "!query.is_on_ground" },
+            { "crouch": "query.is_sneaking" },
+            { "walk": "query.modified_move_speed <= 0.12 && query.modified_move_speed > 0.01" },
+            { "idle": "query.modified_move_speed <= 0.01" }
+          ]
+        },
+        "air": {
+          "animations": ["air"],
+          "transitions": [
+            { "hurt": "query.hurt_time > 0.0" },
+            { "swim": "query.is_swimming" },
+            { "idle": "query.is_on_ground" }
+          ]
+        },
+        "swim": {
+          "animations": ["swim"],
+          "transitions": [
+            { "hurt": "query.hurt_time > 0.0" },
+            { "idle": "!query.is_swimming" }
+          ]
+        },
+        "hurt": {
+          "animations": ["hurt"],
+          "transitions": [
+            { "swim": "query.is_swimming" },
+            { "air": "!query.is_on_ground" },
+            { "idle": "query.hurt_time <= 0.0" }
+          ]
+        },
+        "crouch": {
+          "animations": ["crouch"],
+          "transitions": [
+            { "hurt": "query.hurt_time > 0.0" },
+            { "idle": "!query.is_sneaking" }
+          ]
+        }
+      }
+    }
+  }
+}
